@@ -1,56 +1,51 @@
-# site-launcher
+# SiteLauncher
 
-A Windows PowerShell launcher for your favorite websites. Organize sites into categories, open them with one click, and choose between a modern GUI or a console menu.
+A simple Windows PowerShell launcher for your favorite websites. Group sites into categories, open them with one click, and switch between dark and light mode.
 
 ## Features
 
-- **GUI version** with a dark theme, a light/dark mode toggle, site icons, and a loading progress bar
-- **Console version** with a block-letter banner that runs in any PowerShell window
-- **Categories** to group sites (Dev, Media, and so on)
-- **Add, remove, and open** sites from the interface
-- **Automatic favicons**, downloaded once and cached locally
-- Your list is saved to a simple `sites.json` file
-
-## Screenshots
-
-*Add screenshots here, for example `docs/gui.png` and `docs/console.png`.*
+- Organize sites into categories such as Dev, Media, or Social
+- Open any site in your default browser with one click
+- Add and remove sites from the app
+- Site icons, downloaded automatically and cached locally
+- Dark and light mode with a toggle in the header
+- Your list is saved to a plain `sites.json` file
 
 ## Requirements
 
 - Windows 10 or 11
 - Windows PowerShell 5.1 (included with Windows) or PowerShell 7+
-- Internet access, for downloading site icons
+- Internet access for downloading site icons
 
 ## Installation
 
-1. Clone or download this repository.
-2. Copy `sites.example.json` to `sites.json`:
+1. Download the project from the [Releases](../../releases) page, or clone it:
+   ```powershell
+   git clone https://github.com/Zmonarc/site-launcher.git
+   cd site-launcher
+   ```
+2. Create your site list from the example:
    ```powershell
    Copy-Item sites.example.json sites.json
    ```
-3. Run one of the scripts.
 
 ## Usage
 
-### GUI version
+Run the script in PowerShell:
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File ".\SiteLauncherGUI.ps1"
+powershell -ExecutionPolicy Bypass -File ".\SiteLauncher.ps1"
 ```
 
-- Click a card to open the site in your browser.
-- Right-click a card to remove it.
-- Click **+ Add site** to add a new site.
-- Use the sun icon to switch between dark and light mode.
-- Use the sidebar to filter by category.
+You can also right-click the script and choose **Run with PowerShell**.
 
-### Console version
+### Controls
 
-```powershell
-powershell -ExecutionPolicy Bypass -File ".\SiteLauncherConsole.ps1"
-```
-
-Type a number to open a site, `A` to add, `R` to remove, `C` to filter by category, and `Q` to quit.
+- **Click a card** to open the site.
+- **Right-click a card** to remove it.
+- **+ Add site** to add a new site. Enter a name, URL, and optional category.
+- **Sun icon** to switch between dark and light mode.
+- **Sidebar** to filter sites by category.
 
 ## Configuration
 
@@ -66,21 +61,30 @@ Sites are stored in `sites.json`:
 ]
 ```
 
-- `Name`: the label shown on the card or menu.
-- `Url`: the address to open. `https://` is added automatically if you leave it out.
-- `Category`: optional. Defaults to `General`.
+| Field      | Required | Description                                                   |
+|------------|----------|---------------------------------------------------------------|
+| `Name`     | Yes      | The label shown on the card.                                  |
+| `Url`      | Yes      | The address to open. `https://` is added if you leave it out. |
+| `Category` | No       | Groups the site in the sidebar. Defaults to `General`.        |
 
-Downloaded icons are saved in the `icons/` folder. Delete that folder to re-download them.
+Downloaded icons are saved in the `icons/` folder. Delete that folder to download them again.
+
+## Troubleshooting
+
+**The script won't run.** Use the command above with `-ExecutionPolicy Bypass`, or run `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` once.
+
+**The window opens and closes right away.** Run the script from a PowerShell window instead of double-clicking it, so you can read any error message.
+
+**Icons show as letters.** The site may block icon downloads, or you may be offline. Letter icons are a normal fallback. Delete the `icons/` folder to try again.
 
 ## Project structure
 
 ```
 site-launcher/
-├── SiteLauncherGUI.ps1      # Windows Forms GUI version
-├── SiteLauncherConsole.ps1  # Console menu version
-├── sites.example.json       # Template for your site list
-├── sites.json               # Your sites (created on first run, not tracked)
-├── icons/                   # Cached favicons (not tracked)
+├── SiteLauncher.ps1      # The app
+├── sites.example.json    # Template for your site list
+├── sites.json            # Your sites (created by you, not tracked by Git)
+├── icons/                # Cached icons (not tracked by Git)
 ├── LICENSE
 └── README.md
 ```
