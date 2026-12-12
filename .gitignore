@@ -1,0 +1,9 @@
+# Personal data and generated files
+sites.json
+icons/
+
+# Editor and OS files
+.vscode/
+.idea/
+Thumbs.db
+Desktop.ini
